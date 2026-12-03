@@ -1,0 +1,62 @@
+[project]
+name = "sequential-model-runner"
+version = "0.1.0"
+description = "Run llama.cpp, vLLM, and Ollama models sequentially from one Python process"
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Boris Veryugin", email = "boris.veryugin@gmail.com" },
+]
+keywords = [
+    "llm",
+    "llama.cpp",
+    "vllm",
+    "ollama",
+    "inference",
+    "gguf",
+    "gpu",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "requests>=2.32.0",
+    "huggingface-hub>=0.36.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/bveryugin/sequential-model-runner"
+Repository = "https://github.com/bveryugin/sequential-model-runner"
+Issues = "https://github.com/bveryugin/sequential-model-runner/issues"
+Changelog = "https://github.com/bveryugin/sequential-model-runner/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0,<10.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.uv.build-backend]
+source-include = ["CHANGELOG.md", "CONTRIBUTING.md"]
+
+[build-system]
+requires = ["uv_build>=0.10.4,<0.14.0"]
+build-backend = "uv_build"
