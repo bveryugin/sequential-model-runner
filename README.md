@@ -87,6 +87,7 @@ config = ModelConfig(
     model_path="/models/llama-3.1-8b-instruct-q4_k_m.gguf",
     n_gpu_layers=-1,      # -1 = offload all layers to the GPU
     ctx_size=8192,
+    enable_reasoning=False,  # explicit --reasoning off; True enables it
     log_file="/tmp/llama-server.log",
 )
 
@@ -97,6 +98,8 @@ runner.unload_model()
 ```
 
 If the server dies later (for example a CUDA out-of-memory kill), the reason is written to `log_file`.
+
+`enable_reasoning` controls the llama.cpp reasoning/thinking mode. It is passed explicitly as `--reasoning on` when `True` and `--reasoning off` when `False` (the default), rather than leaving the server at its `auto` default. The installed `llama-server` must support this flag; reasoning is only performed by models that support it.
 
 ### llama.cpp with a model from Hugging Face
 
@@ -191,6 +194,7 @@ Calling `unload_model()` inside `finally` (or using the context manager) is what
 | `ollama_model` | `None` | Ollama | Model tag, e.g. `llama3.1:8b` |
 | `n_gpu_layers` | `-1` | llama.cpp | Layers to offload (`-1` = all) |
 | `ctx_size` | `8192` | llama.cpp | Context window size |
+| `enable_reasoning` | `False` | llama.cpp | Passes `--reasoning on` or `--reasoning off`; requires a `llama-server` supporting that flag |
 | `log_file` | `None` | llama.cpp | Enables `--log-file` so crash details survive |
 | `extra_args` | `[]` | llama.cpp | Extra `llama-server` flags, appended verbatim |
 

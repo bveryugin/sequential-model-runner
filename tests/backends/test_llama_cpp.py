@@ -47,9 +47,30 @@ class TestStart:
                 "--port", "8080",
                 "--ctx-size", "4096",
                 "--n-gpu-layers", "99",
+                "--reasoning", "off",
             ],
         )
         assert backend.proc is m_start.return_value
+
+    def test_enables_reasoning_when_configured(self):
+        backend = LlamaCppBackend(server_path="llama-server")
+        with (
+            patch("sequential_model_runner.backends.llama_cpp.start_process") as m_start,
+            patch.object(backend, "_wait"),
+        ):
+            backend.start(_config(enable_reasoning=True))
+        cmd = m_start.call_args.args[0]
+        assert cmd[cmd.index("--reasoning") + 1] == "on"
+
+    def test_disables_reasoning_by_default(self):
+        backend = LlamaCppBackend(server_path="llama-server")
+        with (
+            patch("sequential_model_runner.backends.llama_cpp.start_process") as m_start,
+            patch.object(backend, "_wait"),
+        ):
+            backend.start(_config())
+        cmd = m_start.call_args.args[0]
+        assert cmd[cmd.index("--reasoning") + 1] == "off"
 
     def test_includes_mmproj_when_configured(self):
         backend = LlamaCppBackend(server_path="llama-server")
