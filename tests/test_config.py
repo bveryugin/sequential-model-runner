@@ -50,6 +50,7 @@ class TestModelConfig:
         assert cfg.n_gpu_layers == -1
         assert cfg.ctx_size == 8192
         assert cfg.threads == 4
+        assert cfg.enable_reasoning is False
         assert cfg.extra_args == []
 
     def test_equality_is_value_based(self):
@@ -89,6 +90,7 @@ class TestModelConfig:
             n_gpu_layers=0,
             ctx_size=2048,
             threads=2,
+            enable_reasoning=True,
             log_file="/tmp/llama.log",
             extra_args=["--x"],
         )
@@ -105,5 +107,6 @@ class TestModelConfig:
         assert cfg.n_gpu_layers == 0
         assert cfg.ctx_size == 2048
         assert cfg.threads == 2
+        assert cfg.enable_reasoning is True
         assert cfg.log_file == "/tmp/llama.log"
         assert cfg.extra_args == ["--x"]
