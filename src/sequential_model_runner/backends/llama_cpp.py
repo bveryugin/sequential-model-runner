@@ -32,6 +32,7 @@ class LlamaCppBackend(BackendBase):
             "--port", str(self.port),
             "--ctx-size", str(config.ctx_size),
             "--n-gpu-layers", str(config.n_gpu_layers),
+            "--reasoning", "on" if config.enable_reasoning else "off",
         ]
 
         if config.mmproj_path:
