@@ -88,6 +88,9 @@ config = ModelConfig(
     n_gpu_layers=-1,      # -1 = offload all layers to the GPU
     ctx_size=8192,
     enable_reasoning=False,  # explicit --reasoning off; True enables it
+    repeat_penalty=1.1,      # --repeat-penalty
+    presence_penalty=0.5,    # --presence-penalty
+    frequency_penalty=0.25,  # --frequency-penalty
     log_file="/tmp/llama-server.log",
 )
 
@@ -195,6 +198,9 @@ Calling `unload_model()` inside `finally` (or using the context manager) is what
 | `n_gpu_layers` | `-1` | llama.cpp | Layers to offload (`-1` = all) |
 | `ctx_size` | `8192` | llama.cpp | Context window size |
 | `enable_reasoning` | `False` | llama.cpp | Passes `--reasoning on` or `--reasoning off`; requires a `llama-server` supporting that flag |
+| `repeat_penalty` | `None` | llama.cpp | When set, passes `--repeat-penalty` |
+| `presence_penalty` | `None` | llama.cpp | When set, passes `--presence-penalty` |
+| `frequency_penalty` | `None` | llama.cpp | When set, passes `--frequency-penalty` |
 | `log_file` | `None` | llama.cpp | Enables `--log-file` so crash details survive |
 | `extra_args` | `[]` | llama.cpp | Extra `llama-server` flags, appended verbatim |
 

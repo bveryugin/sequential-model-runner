@@ -72,6 +72,35 @@ class TestStart:
         cmd = m_start.call_args.args[0]
         assert cmd[cmd.index("--reasoning") + 1] == "off"
 
+    def test_includes_penalties_when_configured(self):
+        backend = LlamaCppBackend(server_path="llama-server")
+        config = _config(
+            repeat_penalty=1.1,
+            presence_penalty=0.5,
+            frequency_penalty=0.25,
+        )
+        with (
+            patch("sequential_model_runner.backends.llama_cpp.start_process") as m_start,
+            patch.object(backend, "_wait"),
+        ):
+            backend.start(config)
+        cmd = m_start.call_args.args[0]
+        assert cmd[cmd.index("--repeat-penalty") + 1] == "1.1"
+        assert cmd[cmd.index("--presence-penalty") + 1] == "0.5"
+        assert cmd[cmd.index("--frequency-penalty") + 1] == "0.25"
+
+    def test_omits_penalties_when_not_configured(self):
+        backend = LlamaCppBackend(server_path="llama-server")
+        with (
+            patch("sequential_model_runner.backends.llama_cpp.start_process") as m_start,
+            patch.object(backend, "_wait"),
+        ):
+            backend.start(_config())
+        cmd = m_start.call_args.args[0]
+        assert "--repeat-penalty" not in cmd
+        assert "--presence-penalty" not in cmd
+        assert "--frequency-penalty" not in cmd
+
     def test_includes_mmproj_when_configured(self):
         backend = LlamaCppBackend(server_path="llama-server")
         config = _config(mmproj_path="/models/mmproj.gguf")

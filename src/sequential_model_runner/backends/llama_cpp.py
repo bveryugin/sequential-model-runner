@@ -38,6 +38,13 @@ class LlamaCppBackend(BackendBase):
         if config.mmproj_path:
             cmd += ["--mmproj", config.mmproj_path]
 
+        if config.repeat_penalty is not None:
+            cmd += ["--repeat-penalty", str(config.repeat_penalty)]
+        if config.presence_penalty is not None:
+            cmd += ["--presence-penalty", str(config.presence_penalty)]
+        if config.frequency_penalty is not None:
+            cmd += ["--frequency-penalty", str(config.frequency_penalty)]
+
         if config.log_file:
             cmd += ["--log-file", config.log_file]
 
