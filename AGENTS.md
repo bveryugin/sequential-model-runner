@@ -102,7 +102,7 @@ Do not assume all backends share the same process-management or model-loading be
 - **Hugging Face:** `repo_id`, `filename`, `mmproj_filename`, `revision`, `token`
 - **vLLM:** `dtype`, `tensor_parallel_size`
 - **Ollama:** `ollama_model`
-- **llama.cpp runtime:** `n_gpu_layers`, `ctx_size`, `threads`, `log_file`
+- **llama.cpp runtime:** `n_gpu_layers`, `ctx_size`, `threads`, `enable_reasoning`, `repeat_penalty`, `presence_penalty`, `frequency_penalty`, `log_file`
 - **Additional arguments:** `extra_args`
 
 Only fields relevant to the selected backend are required. Do not impose validation or requirements on fields that a backend does not use without an explicit design reason.

@@ -51,6 +51,9 @@ class TestModelConfig:
         assert cfg.ctx_size == 8192
         assert cfg.threads == 4
         assert cfg.enable_reasoning is False
+        assert cfg.repeat_penalty is None
+        assert cfg.presence_penalty is None
+        assert cfg.frequency_penalty is None
         assert cfg.extra_args == []
 
     def test_equality_is_value_based(self):
@@ -91,6 +94,9 @@ class TestModelConfig:
             ctx_size=2048,
             threads=2,
             enable_reasoning=True,
+            repeat_penalty=1.1,
+            presence_penalty=0.5,
+            frequency_penalty=0.25,
             log_file="/tmp/llama.log",
             extra_args=["--x"],
         )
@@ -108,5 +114,8 @@ class TestModelConfig:
         assert cfg.ctx_size == 2048
         assert cfg.threads == 2
         assert cfg.enable_reasoning is True
+        assert cfg.repeat_penalty == 1.1
+        assert cfg.presence_penalty == 0.5
+        assert cfg.frequency_penalty == 0.25
         assert cfg.log_file == "/tmp/llama.log"
         assert cfg.extra_args == ["--x"]

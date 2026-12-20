@@ -43,6 +43,9 @@ class ModelConfig:
     ctx_size: int = 8192
     threads: int = 4
     enable_reasoning: bool = False
+    repeat_penalty: Optional[float] = None
+    presence_penalty: Optional[float] = None
+    frequency_penalty: Optional[float] = None
 
     # llama.cpp diagnostics: when set, the server writes its own log to this
     # file. A backend that dies mid-request (OOM, assertion) explains itself
